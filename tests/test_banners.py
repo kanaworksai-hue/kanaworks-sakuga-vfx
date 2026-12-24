@@ -45,7 +45,7 @@ def test_logo_slot_lies_on_the_cloth(pack):
     meta, (base, coord, shade) = pack
     a, c, s = cells(base, meta)[..., 3], cells(coord, meta), cells(shade, meta)
     bare = c[..., 2] > 0.9
-    assert (bare.mean((1, 2)) > 0.05).all(), 'no room for a logo'
+    assert (bare.sum((1, 2)) > 9800).all(), 'no room for a logo'       # pixels, whatever the size of the cell
     assert (a[bare] < 0.85).mean() < 1e-4 and a[bare].min() > 0.75   # a few antialiased pixels at petal edges are fine
     assert 0.6 < np.median(s[bare]) < 0.95
     x = c[..., 0] * meta['slot']['u_span'] * meta['slot']['cloth_m'][0] - meta['slot']['default']['x']
@@ -85,3 +85,17 @@ def test_unity_matches_the_sidecars_and_is_in_every_readme():
     for lang in ('', '.ja', '.zh-CN', '.ko'):
         text = (ROOT / f'README{lang}.md').read_text(encoding='utf-8')
         assert '## Unity 6' in text and 'flag.SetLogo(' in text
+
+
+def test_engines_use_the_cell_and_the_pole_tip_of_the_sidecars(pack):
+    meta, (base, _, _) = pack
+    (w, h), (px, py) = meta['cell'], meta['pivot']
+    a = cells(base, meta)[..., 3].max(0)
+    column = a[:, int(px * w) - 4:int(px * w) + 5].max(1)
+    assert abs(np.where(column > 0.5)[0].max() / h - py) < 0.01, 'the pivot is not the tip of the pole'
+    unity = (ROOT / 'unity' / 'WarBanner.cs').read_text(encoding='utf-8')
+    x, y = map(float, re.search(r'Pivot = new Vector2\(([\d.]+)f, ([\d.]+)f\)', unity).groups())
+    assert x == px and abs(1 - y - py) < 1e-6 and w == h and 'w = h,' in unity
+    godot = (ROOT / 'godot' / 'war_banner.gd').read_text(encoding='utf-8')
+    assert f'PIVOT := Vector2({px}, {py})' in godot and 'Vector2(height, height)' in godot
+    assert f'cell = vec2({w}.0, {h}.0)' in (ROOT / 'godot' / 'war_banner.gdshaderinc').read_text(encoding='utf-8')

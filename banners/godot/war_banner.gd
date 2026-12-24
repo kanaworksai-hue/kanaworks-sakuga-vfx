@@ -2,7 +2,7 @@
 class_name WarBanner
 
 const DIR := "res://banners/"
-const PIVOT := Vector2(0.1025, 0.988)
+const PIVOT := Vector2(0.1025, 0.991)     # tip of the pole, in the square cell
 
 static func _fill(m: ShaderMaterial, id: String, logo: Texture2D) -> void:
 	var p := DIR + id + "/" + id
@@ -22,9 +22,9 @@ static func set_logo(m: ShaderMaterial, logo: Texture2D) -> void:
 static func set_cloth(m: ShaderMaterial, colour: Color, strength := 1.0) -> void:
 	m.set_shader_parameter("dye", Color(colour, strength))
 
-static func make_2d(id: String, logo: Texture2D = null, height := 384.0) -> Polygon2D:
+static func make_2d(id: String, logo: Texture2D = null, height := 512.0) -> Polygon2D:
 	var tex: Texture2D = load(DIR + id + "/" + id + ".png")
-	var s := Vector2(height * 4.0 / 3.0, height)
+	var s := Vector2(height, height)
 	var o := -PIVOT * s
 	var q := Polygon2D.new()
 	q.polygon = PackedVector2Array([o, o + Vector2(s.x, 0), o + s, o + Vector2(0, s.y)])
@@ -37,9 +37,9 @@ static func make_2d(id: String, logo: Texture2D = null, height := 384.0) -> Poly
 	q.material = m
 	return q
 
-static func make_3d(id: String, logo: Texture2D = null, height := 4.65) -> MeshInstance3D:
+static func make_3d(id: String, logo: Texture2D = null, height := 6.2) -> MeshInstance3D:
 	var mesh := QuadMesh.new()
-	mesh.size = Vector2(height * 4.0 / 3.0, height)
+	mesh.size = Vector2(height, height)
 	mesh.center_offset = Vector3((0.5 - PIVOT.x) * mesh.size.x, (PIVOT.y - 0.5) * mesh.size.y, 0)
 	var m := ShaderMaterial.new()
 	m.shader = load(DIR + "godot/war_banner_3d.gdshader")

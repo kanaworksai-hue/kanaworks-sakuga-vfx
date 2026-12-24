@@ -11,14 +11,16 @@
 
 想在本地使用，就在这个文件夹里运行 `python -m http.server`，再打开 `index.html`。放入 PNG 或 SVG，调好位置、大小和旗布颜色，就能导出序列帧图集、60 张 PNG 序列或透明 WebM。图片不会上传。
 
+整面旗约 6 米高，旗布下面的旗杆约 3 米。它是插在地上用的，请把尖端埋进地面约 0.3 米。如果你用的是 1.3.0 之前的版本（短旗杆，每格 512 x 384），请把整个文件夹换掉。
+
 ## 文件
 
 | `banner_<name>_01/` 里的文件 | 内容 |
 |---|---|
-| `<id>.png` | 空白战旗。60 帧，30 fps，循环。8 x 8 网格，每格 512 x 384（整图 4096 x 3072），直通 alpha。不需要 logo 时，只用这一张就行。 |
+| `<id>.png` | 空白战旗。60 帧，30 fps，循环。8 x 8 网格，每格 512 x 512（整图 4096 x 4096），直通 alpha。不需要 logo 时，只用这一张就行。 |
 | `<id>_uv.png` | 每个像素在旗布上的位置：红 = 横向，绿 = 纵向，蓝 = 还剩多少旗布。这是数据，不是颜色，请关闭 sRGB。 |
 | `<id>_shade.png` | 旗布的明暗和褶皱。也是数据，请关闭 sRGB。 |
-| `<id>.banner.json` | 网格、帧数、fps、轴心点（旗杆底部），以及计算 logo 位置要用的常量。 |
+| `<id>.banner.json` | 网格、帧数、fps、轴心点（旗杆底部的尖端），以及计算 logo 位置要用的常量。 |
 
 ## Unity 6（URP）
 
@@ -42,7 +44,7 @@ flag.Apply();
 把这个文件夹复制到 `res://banners/`。
 
 ```gdscript
-var flag := WarBanner.make_2d("banner_fire_01", preload("res://my_logo.png"), 384)   # 3D 用 make_3d(...)，高度单位是米
+var flag := WarBanner.make_2d("banner_fire_01", preload("res://my_logo.png"), 512)   # 3D 用 make_3d(...)，高度单位是米
 add_child(flag)
 WarBanner.set_logo(flag.material, other_logo)          # null = 空白旗
 WarBanner.set_cloth(flag.material, Color("1c3a2a"))    # 更换旗布颜色

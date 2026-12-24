@@ -11,14 +11,16 @@
 
 내 컴퓨터에서 쓰려면 이 폴더에서 `python -m http.server`를 실행하고 `index.html`을 엽니다. PNG나 SVG를 넣고 위치, 크기, 천 색을 정한 뒤 스프라이트 시트, PNG 프레임 60장, 투명 WebM으로 내보낼 수 있습니다. 이미지는 업로드되지 않습니다.
 
+전체 높이는 약 6 m이고, 천 아래 깃대는 약 3 m입니다. 땅에 꽂아 쓰는 깃발이므로 끝을 0.3 m 정도 땅에 묻으세요. 1.3.0 이전 버전(짧은 깃대, 셀 512 x 384)을 쓰고 있다면 폴더 전체를 교체하세요.
+
 ## 파일
 
 | `banner_<name>_01/` 안의 파일 | 내용 |
 |---|---|
-| `<id>.png` | 빈 깃발. 60프레임, 30 fps, 반복 재생. 512 x 384 셀을 8 x 8로 배치한 시트(4096 x 3072), 스트레이트 알파. 로고가 필요 없으면 이 파일만 쓰면 됩니다. |
+| `<id>.png` | 빈 깃발. 60프레임, 30 fps, 반복 재생. 512 x 512 셀을 8 x 8로 배치한 시트(4096 x 4096), 스트레이트 알파. 로고가 필요 없으면 이 파일만 쓰면 됩니다. |
 | `<id>_uv.png` | 각 픽셀이 천의 어디에 있는지 나타냅니다. 빨강 = 가로, 초록 = 세로, 파랑 = 남아 있는 천의 비율. 색이 아니라 데이터이므로 sRGB를 끄세요. |
 | `<id>_shade.png` | 천의 명암과 주름. 데이터이므로 sRGB를 끄세요. |
-| `<id>.banner.json` | 그리드, 프레임 수, fps, 기준점(깃대 아래쪽 끝), 로고 위치 계산에 쓰는 상수. |
+| `<id>.banner.json` | 그리드, 프레임 수, fps, 기준점(깃대 아래쪽 뾰족한 끝), 로고 위치 계산에 쓰는 상수. |
 
 ## Unity 6(URP)
 
@@ -42,7 +44,7 @@ Universal Render Pipeline이 필요합니다. 프리팹이 만들어지지 않�
 이 폴더를 `res://banners/`에 복사합니다.
 
 ```gdscript
-var flag := WarBanner.make_2d("banner_fire_01", preload("res://my_logo.png"), 384)   # 3D는 make_3d(...), 높이 단위는 미터
+var flag := WarBanner.make_2d("banner_fire_01", preload("res://my_logo.png"), 512)   # 3D는 make_3d(...), 높이 단위는 미터
 add_child(flag)
 WarBanner.set_logo(flag.material, other_logo)          # null = 빈 깃발
 WarBanner.set_cloth(flag.material, Color("1c3a2a"))    # 천 색 바꾸기

@@ -28,7 +28,7 @@ namespace KanaWorks.SakugaVFX
         public Color dye = new Color(0, 0, 0, 0);
         [ColorUsage(false, true)] public Color glow = Color.black;
         [Tooltip("Height of the whole banner in metres")]
-        public float height = 4.65f;
+        public float height = 6.2f;
         [Tooltip("Seconds. Give several banners different values so they do not move together")]
         public float startOffset;
         [Tooltip("-1 plays by itself, 0 to 59 holds one frame (for Timeline or your own clock)")]
@@ -36,7 +36,7 @@ namespace KanaWorks.SakugaVFX
         public bool faceCamera;
 
         const string ShaderName = "KanaWorks/WarBanner";
-        static readonly Vector2 Pivot = new Vector2(0.1025f, 0.012f);       // foot of the pole, from the lower left corner
+        static readonly Vector2 Pivot = new Vector2(0.1025f, 0.009f);       // tip of the pole, from the lower left corner
         Mesh mesh;
         Material mat;
 
@@ -69,7 +69,7 @@ namespace KanaWorks.SakugaVFX
             if (!mat) mat = new Material(shader) { name = "War banner", hideFlags = HideFlags.HideAndDontSave };
             if (!mesh) mesh = new Mesh { name = "War banner", hideFlags = HideFlags.HideAndDontSave };
 
-            float h = height, w = h * 4f / 3f, x0 = -Pivot.x * w, y0 = -Pivot.y * h;
+            float h = height, w = h, x0 = -Pivot.x * w, y0 = -Pivot.y * h;
             mesh.Clear();
             mesh.vertices = new[] { new Vector3(x0, y0), new Vector3(x0 + w, y0), new Vector3(x0 + w, y0 + h), new Vector3(x0, y0 + h) };
             mesh.uv = new[] { Vector2.zero, Vector2.right, Vector2.one, Vector2.up };

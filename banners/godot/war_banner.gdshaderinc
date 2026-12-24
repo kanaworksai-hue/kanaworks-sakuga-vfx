@@ -7,7 +7,7 @@ uniform float logo_aspect = 1.0;
 uniform vec4 dye : source_color = vec4(0.0);          // alpha = how much the cloth is repainted
 uniform float cloth_luma = 0.2;                       // brightness of the original cloth, from the .banner.json
 uniform vec4 grid = vec4(8.0, 8.0, 60.0, 30.0);       // columns, rows, frames, fps
-uniform vec2 cell = vec2(512.0, 384.0);
+uniform vec2 cell = vec2(512.0, 512.0);
 uniform float frame = -1.0;                           // -1 plays by itself
 uniform float phase = 0.0;
 

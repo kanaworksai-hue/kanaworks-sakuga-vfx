@@ -7,7 +7,7 @@
   ],
   "cell": [
     512,
-    384
+    512
   ],
   "frames": 60,
   "fps": 30,
@@ -16,10 +16,10 @@
   "alpha": "straight",
   "pivot": [
     0.1025,
-    0.988
+    0.991
   ],
   "metres_per_cell": 6.199,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "slot": {
     "coord": "banner_thunder_01_uv.png",
     "shade": "banner_thunder_01_shade.png",

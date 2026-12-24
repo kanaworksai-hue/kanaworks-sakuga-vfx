@@ -7,7 +7,7 @@
 main{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:100vh}
 #stage{position:relative;display:grid;place-items:center;padding:24px 24px 88px;background:var(--stage,#14151b);min-width:0}
 #stage.check{background:repeating-conic-gradient(#2a2c36 0 25%,#1f2129 0 50%) 0 0/28px 28px}
-#c{width:100%;max-width:1024px;height:auto;aspect-ratio:4/3;cursor:grab;touch-action:none}#c:active{cursor:grabbing}
+#c{width:100%;max-width:min(1024px,calc(100vh - 112px));height:auto;aspect-ratio:1;cursor:grab;touch-action:none}#c:active{cursor:grabbing}
 #els{position:absolute;left:0;right:0;bottom:24px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 16px}
 button,.btn{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
 button:hover,.btn:hover{border-color:var(--dim)}button[aria-pressed=true]{border-color:var(--sw);box-shadow:inset 0 -3px 0 var(--sw)}
@@ -23,7 +23,7 @@ label.r{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:10px}
 #msg{min-height:1.5em;color:var(--ink)}small{color:var(--dim)}a{color:inherit}
 @media(max-width:860px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}#stage{padding:12px 12px 124px}}
 </style></head><body><main>
-<section id="stage" class="check"><canvas id="c" width="1024" height="768"></canvas><div id="els"></div></section>
+<section id="stage" class="check"><canvas id="c" width="1024" height="1024"></canvas><div id="els"></div></section>
 <aside>
 <nav id="langs" aria-label="Language"></nav>
 <h1 data-t="title"></h1><p data-t="lead"></p>
@@ -62,7 +62,7 @@ async function show(k) {
   try { banner?.stop(); cache[k] ??= await fetchBanner(k); } catch (e) { say(e.message); return; }
   if (cur !== k) return; banner = cache[k]; $('c').replaceWith(banner.canvas); banner.canvas.id = 'c'; bind(banner.canvas); Object.assign(banner.logo, keep); banner.logo.tint = tintNow(); banner.dye = $('dyeOn').checked ? $('dye').value : null; banner.setLogo(logo); $('size').value = banner.logo.size; if (q.has('frame')) banner.draw(+q.get('frame')); else banner.play();
 }
-async function fetchBanner(k) { const c = document.createElement('canvas'); c.width = 1024; c.height = 768; const id = `banner_${k}_01`; return Banner.load(c, `./${id}/${id}.banner.json`); }
+async function fetchBanner(k) { const c = document.createElement('canvas'); c.width = c.height = 1024; const id = `banner_${k}_01`; return Banner.load(c, `./${id}/${id}.banner.json`); }
 for (const [k, c] of EL) { const b = document.createElement('button'); b.dataset.k = k; b.textContent = L[k]; b.style.setProperty('--sw', c); b.onclick = () => show(k); $('els').append(b); }
 setLang(pick);
 const tintNow = () => ($('tintOn').checked ? $('tint').value : logo && logo === sampleImg && cur === 'ink' ? '#141416' : null);   // the cream sample needs dark ink on white cloth
