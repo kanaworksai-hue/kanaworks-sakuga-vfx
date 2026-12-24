@@ -14,7 +14,7 @@
     --ice: #9fe6ff; --rock: #c49a66; --light: #ffe27a; --dark: #9b6cff;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "PingFang SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans JP", sans-serif; }
   a { color: var(--accent); }
   header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
   header { padding-top: 32px; display: grid; gap: 14px; }
@@ -22,6 +22,10 @@
   .brand img { height: 40px; }
   h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: .02em; }
   h1 b { color: var(--accent); }
+  .langs { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: flex-end; }
+  .langs button, .langs button[aria-pressed="true"] { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 2px 0; color: var(--dim); }
+  .langs button:hover { color: var(--text); }
+  .langs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent); }
   .lead { margin: 0; color: var(--dim); max-width: 760px; }
   .credit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
   .credit code { font-size: 14px; background: var(--panel2); padding: 4px 8px; border-radius: 8px; }
@@ -63,12 +67,13 @@
 </head>
 <body>
 <header>
+  <nav class="langs" id="langs" aria-label="Language"></nav>
   <div class="brand"><img src="../docs/brand/kanaworks-mark.png" alt=""><h1>KanaWorks <b>SAKUGA</b> VFX</h1></div>
-  <p class="lead">Free anime-style game VFX flipbooks with a hand-drawn look: transparent sprite sheets with a sidecar for Unity, Godot,
+  <p class="lead" data-t="lead">Free anime-style game VFX flipbooks with a hand-drawn look: transparent sprite sheets with a sidecar for Unity, Godot,
     PixiJS, Phaser, Three.js or any engine. Click an effect to preview it and download it.</p>
-  <div class="credit"><span>Credit wherever you use or repost them:</span><code id="credit">VFX: KanaWorks_AI (@KanaWorks_AI)</code>
-    <button id="copy" type="button">Copy</button></div>
-  <p class="lead"><a class="btn" href="../banners/">War Banners: put your own logo on the flag</a></p>
+  <div class="credit"><span data-t="credit">Credit wherever you use or repost them:</span><code id="credit">VFX: KanaWorks_AI (@KanaWorks_AI)</code>
+    <button id="copy" type="button" data-t="copy">Copy</button></div>
+  <p class="lead"><a class="btn" href="../banners/" data-t="banners">War Banners: put your own logo on the flag</a></p>
 </header>
 <main>
   <nav class="filters" id="filters" aria-label="Filter by element"></nav>
@@ -76,10 +81,10 @@
   <div class="downloads" id="packages"></div>
 </main>
 <footer>
-  <div>Effects: <b>KanaWorks_AI VFX Asset License</b>. Free for individuals and companies under USD 1M annual revenue,
+  <div data-t="lic">Effects: <b>KanaWorks_AI VFX Asset License</b>. Free for individuals and companies under USD 1M annual revenue,
     commercial use included; credit required; do not resell or redistribute the assets as an asset pack.
     <a href="../LICENSE.md">Full license</a>. Players and tools: MIT.</div>
-  <div>May be updated if people like it; there is no schedule. Requests: <a href="https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/issues">GitHub Issues</a>.
+  <div data-t="more">May be updated if people like it; there is no schedule. Requests: <a href="https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/issues">GitHub Issues</a>.
     Make your own: <a href="https://github.com/kanaworksai-hue/effekseer-vfx-skill">effekseer-vfx-skill</a>.</div>
   <div>&copy; 東京AI映像合同会社 (Tokyo AI Visuals LLC) &middot; <a href="https://x.com/KanaWorks_AI">@KanaWorks_AI</a></div>
 </footer>
@@ -89,16 +94,16 @@
     <div class="stage" id="stage"><canvas id="cv" width="480" height="480" aria-label="Effect preview"></canvas></div>
     <div class="side">
       <h2 id="dlg-title"></h2>
-      <div class="row"><label>Background</label>
-        <button type="button" data-bg="" aria-pressed="true">Dark</button>
-        <button type="button" data-bg="light" aria-pressed="false">Light</button>
-        <button type="button" data-bg="checker" aria-pressed="false">Checker</button></div>
-      <div class="row"><label>Blend</label>
-        <button type="button" data-blend="alpha" aria-pressed="true">Alpha</button>
-        <button type="button" data-blend="additive" aria-pressed="false">Additive</button></div>
-      <div class="row"><label>Speed</label>
+      <div class="row"><label data-t="bg">Background</label>
+        <button type="button" data-bg="" aria-pressed="true" data-t="dark">Dark</button>
+        <button type="button" data-bg="light" aria-pressed="false" data-t="light">Light</button>
+        <button type="button" data-bg="checker" aria-pressed="false" data-t="checker">Checker</button></div>
+      <div class="row"><label data-t="blend">Blend</label>
+        <button type="button" data-blend="alpha" aria-pressed="true" data-t="alpha">Alpha</button>
+        <button type="button" data-blend="additive" aria-pressed="false" data-t="additive">Additive</button></div>
+      <div class="row"><label data-t="speed">Speed</label>
         <input id="fps" type="range" min="6" max="60" step="1" value="30" aria-label="Frames per second"><span id="fps-v">30 fps</span></div>
-      <div class="row"><label>Playback</label><button type="button" id="replay">Replay</button><button type="button" id="loop" aria-pressed="false">Loop</button></div>
+      <div class="row"><label data-t="playback">Playback</label><button type="button" id="replay" data-t="replay">Replay</button><button type="button" id="loop" aria-pressed="false" data-t="loop">Loop</button></div>
       <table id="info"></table>
       <div class="downloads" id="dl"></div>
     </div>
@@ -108,6 +113,7 @@
 
 <script type="module">
 import { load, Flipbook, mount } from './sakuga-player.js';
+import { LANGS, TXT, NAMES, pickLang } from './gallery-text.js';
 
 const ROOT = '../';
 const $ = (s) => document.querySelector(s);
@@ -120,6 +126,9 @@ const folder = (a) => `${ROOT}assets/${a.element}/${a.id}/`;
 const elements = [...new Set(assets.map((a) => a.element))];
 let filter = new URLSearchParams(location.search).get('element') ?? '';
 
+let lang = 'en', L = TXT.en;
+const name = (id) => NAMES[lang][id] ?? id;
+
 function chip(label, value) {
   const b = document.createElement('button');
   b.type = 'button';
@@ -131,7 +140,7 @@ function chip(label, value) {
 
 function render() {
   const nav = $('#filters');
-  nav.replaceChildren(chip(`All (${assets.length})`, ''), ...elements.map((e) => chip(e, e)));
+  nav.replaceChildren(chip(`${L.all} (${assets.length})`, ''), ...elements.map((e) => chip(name(e), e)));
   const grid = $('#grid');
   const shown = assets.filter((a) => !filter || a.element === filter);
   grid.replaceChildren(...shown.map((a) => {
@@ -141,26 +150,26 @@ function render() {
     c.style.setProperty('--el', `var(--${a.element})`);
     c.innerHTML = `<div class="thumb"><img loading="lazy" src="${folder(a)}preview.webp" alt=""></div>
       <span class="id">${a.id}</span>
-      <span class="tags"><span class="tag"><span class="dot" style="background:var(--${a.element})"></span> ${a.element}</span>
-      <span class="tag">${a.form}</span><span class="tag">${a.frames}f${a.loop ? ' loop' : ''}</span></span>`;
+      <span class="tags"><span class="tag"><span class="dot" style="background:var(--${a.element})"></span> ${name(a.element)}</span>
+      <span class="tag">${name(a.form)}</span><span class="tag">${a.frames}f${a.loop ? ` ${L.loop.toLowerCase()}` : ''}</span></span>`;
     c.onclick = () => open(a);
     return c;
   }));
-  if (!shown.length) grid.innerHTML = '<p class="empty">No effects for this element yet.</p>';
+  if (!shown.length) grid.innerHTML = `<p class="empty">${L.empty}</p>`;
 }
 
 let player = null;
 async function open(a) {
   $('#dlg-title').textContent = a.id;
   const sidecar = `${folder(a)}${a.id}.flipbook.json`;
-  $('#info').innerHTML = [['element', a.element], ['form', a.form], ['grid', `${a.grid[0]} x ${a.grid[1]}`],
-    ['cell', `${a.cell[0]} x ${a.cell[1]} px`], ['frames', a.frames], ['fps', a.fps], ['loop', a.loop ? 'yes' : 'no (one-shot)'],
-    ['added', a.added], ['version', a.version]].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  $('#info').innerHTML = [[L.element, name(a.element)], [L.form, name(a.form)], [L.grid, `${a.grid[0]} x ${a.grid[1]}`],
+    [L.cell, `${a.cell[0]} x ${a.cell[1]} px`], [L.frames, a.frames], [L.fps, a.fps], [L.loop, a.loop ? L.yes : L.no],
+    [L.added, a.added], [L.version, a.version]].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
   const links = [[`${folder(a)}${a.id}.png`, 'PNG 2048'], [sidecar, 'flipbook.json']];
   const m = manifest?.assets?.[a.id];
   if (m) {
-    links.unshift([`${manifest.release}${m.zip}`, `All formats (.zip, ${Math.round(m.bytes / 1024)} KB)`]);
-    links.push([`${folder(a)}${a.id}_1024.png`, 'PNG 1024'], [`${folder(a)}${a.id}_add.png`, 'Additive (black)'],
+    links.unshift([`${manifest.release}${m.zip}`, `${L.zip} (.zip, ${Math.round(m.bytes / 1024)} KB)`]);
+    links.push([`${folder(a)}${a.id}_1024.png`, 'PNG 1024'], [`${folder(a)}${a.id}_add.png`, L.addsheet],
       [`${folder(a)}${a.id}.atlas.json`, 'atlas.json (Pixi/Phaser)']);
   }
   $('#dl').innerHTML = links.map(([href, t]) => `<a class="btn" href="${href}" download>${t}</a>`).join('');
@@ -193,15 +202,30 @@ $('#loop').onclick = (e) => {
 $('#close').onclick = () => $('#dlg').close();
 $('#dlg').addEventListener('close', () => { player?.stop(); player = null; });
 $('#copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('#credit').textContent); $('#copy').textContent = 'Copied'; }
+  try { await navigator.clipboard.writeText($('#credit').textContent); $('#copy').textContent = L.copied; }
   catch { getSelection().selectAllChildren($('#credit')); }
 };
-if (manifest) {
-  const names = { unity: 'Unity (URP)', godot: 'Godot 4', web: 'Web (Canvas / Pixi / Phaser / Three)', flipbooks: 'All sheets (any engine)', banners: 'War Banners' };
-  $('#packages').innerHTML = '<span style="color:var(--dim)">Packages:</span>' + Object.entries(manifest.packages).map(([k, p]) =>
+function packages() {
+  if (!manifest) return;
+  const names = { unity: 'Unity (URP)', godot: 'Godot 4', web: 'Web (Canvas / Pixi / Phaser / Three)', flipbooks: L.flipbooks, banners: L.pack };
+  $('#packages').innerHTML = `<span style="color:var(--dim)">${L.packages}</span>` + Object.entries(manifest.packages).map(([k, p]) =>
     `<a class="btn" href="${manifest.release}${p.file}">${names[k] ?? k} (${(p.bytes / 1048576).toFixed(1)} MB)</a>`).join('');
 }
-render();
+const htmlLang = (k) => (k === 'zh' ? 'zh-CN' : k);
+function setLang(k) {
+  lang = k; L = TXT[k]; document.documentElement.lang = htmlLang(k);
+  document.querySelectorAll('[data-t]').forEach((e) => { e.innerHTML = L[e.dataset.t]; });
+  $('#close').setAttribute('aria-label', L.close);
+  for (const b of $('#langs').children) b.setAttribute('aria-pressed', String(b.lang === htmlLang(k)));
+  render(); packages();
+}
+$('#langs').replaceChildren(...LANGS.map(([k, label]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.lang = htmlLang(k); b.textContent = label;
+  b.onclick = () => { try { localStorage.setItem('kw-lang', k); } catch {} setLang(k); };
+  return b;
+}));
+setLang(pickLang());
 </script>
 </body>
 </html>

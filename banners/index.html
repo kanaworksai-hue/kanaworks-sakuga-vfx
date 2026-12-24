@@ -3,7 +3,7 @@
 <title>War Banners - put your own logo on the flag</title>
 <style>
 :root{--bg:#14151b;--panel:#1d1f28;--line:#343847;--ink:#ecebe6;--dim:#a3a6b4;--hot:#ff7a2e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Hiragino Sans","PingFang SC","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Hiragino Sans","PingFang SC","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK SC",sans-serif}
 main{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:100vh}
 #stage{position:relative;display:grid;place-items:center;padding:24px 24px 88px;background:var(--stage,#14151b);min-width:0}
 #stage.check{background:repeating-conic-gradient(#2a2c36 0 25%,#1f2129 0 50%) 0 0/28px 28px}
@@ -13,6 +13,7 @@ button,.btn{font:inherit;color:var(--ink);background:var(--panel);border:1px sol
 button:hover,.btn:hover{border-color:var(--dim)}button[aria-pressed=true]{border-color:var(--sw);box-shadow:inset 0 -3px 0 var(--sw)}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 aside{background:var(--panel);border-left:1px solid var(--line);padding:24px 20px;display:flex;flex-direction:column;gap:18px}
+#langs{display:flex;flex-wrap:wrap;gap:2px 14px}#langs button{padding:2px 0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--dim);font-size:14px}#langs button:hover{color:var(--ink)}#langs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--hot);box-shadow:none}
 h1{font-size:20px;line-height:1.3;margin:0}p{margin:0;color:var(--dim)}
 .drop{display:block;text-align:center;border:1.5px dashed var(--dim);padding:20px 12px;background:none}.drop.over{border-color:var(--hot)}
 .drop:focus-within{outline:2px solid var(--hot)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
@@ -24,6 +25,7 @@ label.r{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:10px}
 </style></head><body><main>
 <section id="stage" class="check"><canvas id="c" width="1024" height="768"></canvas><div id="els"></div></section>
 <aside>
+<nav id="langs" aria-label="Language"></nav>
 <h1 data-t="title"></h1><p data-t="lead"></p>
 <label class="btn drop" id="drop"><span data-t="drop"></span><input type="file" id="file" accept="image/png,image/svg+xml,image/webp,image/jpeg"></label>
 <div class="row"><button id="blank" data-t="blank"></button><button id="sample" data-t="sample"></button></div>
@@ -40,12 +42,20 @@ import { Banner } from './web/banner-player.js';
 const TXT = {
  en:{title:'Put your own logo on the flag',lead:'Drop in an image. It bends with the cloth and burns with the fire. Drag on the flag to move it.',drop:'Choose or drop a logo (transparent PNG or SVG works best)',blank:'No logo',sample:'Sample logo',size:'Size',turn:'Rotate',tint:'Logo colour',dye:'Cloth colour',sheet:'Sprite sheet',frames:'PNG frames',webm:'WebM video',local:'Your image stays in this browser. Nothing is uploaded.',lic:'License',busy:'Exporting',done:'Saved',novid:'This browser cannot record transparent WebM. Use PNG frames.',bad:'That file could not be read as an image. Try a PNG.',fire:'Crimson fire',blueflame:'Blue flame',thunder:'Thunder',water:'Water',sakura:'Sakura',ink:'Ink'},
  ja:{title:'旗に自分のロゴを入れる',lead:'画像を入れると、布のしわに沿って曲がり、炎で焼けます。旗の上をドラッグすると位置を動かせます。',drop:'ロゴを選ぶ・ここにドロップ（透過PNGかSVGがおすすめ）',blank:'ロゴなし',sample:'サンプル',size:'大きさ',turn:'回転',tint:'ロゴの色',dye:'布の色',sheet:'スプライトシート',frames:'連番PNG',webm:'WebM動画',local:'画像はこのブラウザの中だけで使います。アップロードはしません。',lic:'ライセンス',busy:'書き出し中',done:'保存しました',novid:'このブラウザは透過WebMを録画できません。連番PNGを使ってください。',bad:'画像として読み込めませんでした。PNGで試してください。',fire:'紅蓮',blueflame:'蒼炎',thunder:'雷',water:'水',sakura:'桜',ink:'墨'},
- zh:{title:'把你的 logo 放到旗上',lead:'放入图片后，它会跟着布的褶皱弯曲，也会被火烧到。在旗面上拖动可以调整位置。',drop:'选择或拖入 logo（透明 PNG 或 SVG 最好）',blank:'不要 logo',sample:'示例 logo',size:'大小',turn:'旋转',tint:'logo 颜色',dye:'旗布颜色',sheet:'序列帧图集',frames:'PNG 序列',webm:'WebM 视频',local:'图片只在你的浏览器里处理，不会上传。',lic:'授权条款',busy:'正在导出',done:'已保存',novid:'这个浏览器不能录制透明 WebM，请改用 PNG 序列。',bad:'这个文件不能作为图片读取，请换成 PNG。',fire:'红莲',blueflame:'蓝焰',thunder:'雷',water:'水',sakura:'樱花',ink:'墨'}};
-const q = new URLSearchParams(location.search), lang = q.get('lang') || (navigator.language || 'en').slice(0, 2), L = TXT[lang] || TXT.en, $ = (i) => document.getElementById(i);
-document.documentElement.lang = TXT[lang] ? lang : 'en'; document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = L[e.dataset.t]; });
+ zh:{title:'把你的 logo 放到旗上',lead:'放入图片后，它会跟着布的褶皱弯曲，也会被火烧到。在旗面上拖动可以调整位置。',drop:'选择或拖入 logo（透明 PNG 或 SVG 最好）',blank:'不要 logo',sample:'示例 logo',size:'大小',turn:'旋转',tint:'logo 颜色',dye:'旗布颜色',sheet:'序列帧图集',frames:'PNG 序列',webm:'WebM 视频',local:'图片只在你的浏览器里处理，不会上传。',lic:'授权条款',busy:'正在导出',done:'已保存',novid:'这个浏览器不能录制透明 WebM，请改用 PNG 序列。',bad:'这个文件不能作为图片读取，请换成 PNG。',fire:'红莲',blueflame:'蓝焰',thunder:'雷',water:'水',sakura:'樱花',ink:'墨'},
+ ko:{title:'깃발에 내 로고 넣기',lead:'이미지를 넣으면 천의 주름을 따라 휘고 불에 함께 탑니다. 깃발 위에서 드래그하면 위치를 옮길 수 있습니다.',drop:'로고를 선택하거나 여기에 놓으세요 (투명 PNG 또는 SVG 권장)',blank:'로고 없음',sample:'샘플 로고',size:'크기',turn:'회전',tint:'로고 색',dye:'천 색',sheet:'스프라이트 시트',frames:'PNG 프레임',webm:'WebM 영상',local:'이미지는 이 브라우저 안에서만 처리되며 업로드되지 않습니다.',lic:'라이선스',busy:'내보내는 중',done:'저장했습니다',novid:'이 브라우저는 투명 WebM을 녹화할 수 없습니다. PNG 프레임을 사용하세요.',bad:'이미지로 읽을 수 없는 파일입니다. PNG로 시도해 보세요.',fire:'홍련',blueflame:'푸른 불꽃',thunder:'번개',water:'물',sakura:'벚꽃',ink:'먹'}};
+const LANGS = [['en', 'English'], ['ja', '日本語'], ['zh', '中文'], ['ko', '한국어']];
+const q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i), stored = () => { try { return localStorage.getItem('kw-lang'); } catch { return null; } };
+const pick = [q.get('lang'), stored(), ...(navigator.languages ?? [])].map((x) => (x || '').slice(0, 2).toLowerCase()).find((x) => TXT[x]) ?? 'en';
+let L = TXT.en; const say = (t) => { $('msg').textContent = t; };
+function setLang(k) {                                         // no reload, so a placed logo stays on the flag
+  L = TXT[k]; document.documentElement.lang = k === 'zh' ? 'zh-CN' : k; document.title = `War Banners - ${L.title}`; say('');
+  document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = L[e.dataset.t]; }); for (const b of $('els').children) b.textContent = L[b.dataset.k];
+  for (const b of $('langs').children) b.setAttribute('aria-pressed', b.lang === (k === 'zh' ? 'zh-CN' : k));
+}
+for (const [k, name] of LANGS) { const b = document.createElement('button'); b.lang = k === 'zh' ? 'zh-CN' : k; b.textContent = name; b.onclick = () => { try { localStorage.setItem('kw-lang', k); } catch {} setLang(k); }; $('langs').append(b); }
 const EL = [['fire', '#ff7a2e'], ['blueflame', '#36a8ff'], ['thunder', '#a463ff'], ['water', '#2fc4cf'], ['sakura', '#ff9dbd'], ['ink', '#d8cfba']];
 const cache = {}; let banner = null, logo = null, cur = null, sampleImg = null; const keep = {};
-const say = (t) => { $('msg').textContent = t; };
 async function show(k) {
   cur = k; for (const b of $('els').children) b.setAttribute('aria-pressed', b.dataset.k === k);
   $('stage').className = k === 'ink' ? '' : 'check'; $('stage').style.setProperty('--stage', '#cfc6b2');
@@ -54,6 +64,7 @@ async function show(k) {
 }
 async function fetchBanner(k) { const c = document.createElement('canvas'); c.width = 1024; c.height = 768; const id = `banner_${k}_01`; return Banner.load(c, `./${id}/${id}.banner.json`); }
 for (const [k, c] of EL) { const b = document.createElement('button'); b.dataset.k = k; b.textContent = L[k]; b.style.setProperty('--sw', c); b.onclick = () => show(k); $('els').append(b); }
+setLang(pick);
 const tintNow = () => ($('tintOn').checked ? $('tint').value : logo && logo === sampleImg && cur === 'ink' ? '#141416' : null);   // the cream sample needs dark ink on white cloth
 const set = (o) => { Object.assign(keep, o); if (banner) { Object.assign(banner.logo, o); if (q.has('frame')) banner.draw(); } };
 function bind(c) { if (c._b) return; c._b = 1; let p = null; c.onpointerdown = (e) => { p = [e.clientX, e.clientY, banner.logo.x, banner.logo.y]; c.setPointerCapture(e.pointerId); };

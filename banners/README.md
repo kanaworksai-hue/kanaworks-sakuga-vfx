@@ -1,15 +1,16 @@
 # War Banners
 
+English | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md)
+
 A war flag that burns away in six elements: crimson fire, blue flame, thunder, water, sakura, ink.
 The cloth is **blank on purpose**. Put your own logo on it, or leave it empty. The logo bends with the folds, takes the
 light of the cloth and burns with it.
 
-日本語: 布は無地です。自分のロゴを入れても、無地のままでも使えます。ロゴは布のしわに沿って曲がり、炎と一緒に焼けます。
-中文：旗面是空白的。可以放自己的 logo，也可以直接用空白旗。logo 会跟着布的褶皱弯曲，也会被火烧到。
-
 ## No code: the web page
 
-Open `index.html` through a local server (`python -m http.server` in this folder), drop in a PNG or SVG, move and size it,
+Use it online: https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/ (English, 日本語, 中文, 한국어)
+
+Or open `index.html` through a local server (`python -m http.server` in this folder), drop in a PNG or SVG, move and size it,
 change the cloth colour, then export a sprite sheet, 60 PNG frames, or a transparent WebM. Your image is not uploaded.
 
 ## Files

@@ -58,3 +58,16 @@ def test_page_lists_every_banner():
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
     names = re.findall(r"\['(\w+)', '#", html)
     assert [f'banner_{n}_01' for n in names] == IDS
+
+
+def test_page_and_readme_have_the_four_languages_in_order():
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    assert re.findall(r"\['(\w\w)', '[^#']+'\]", html) == ['en', 'ja', 'zh', 'ko']
+    blocks = re.findall(r"^ (\w\w):\{(.*?)\}", html, re.M)
+    assert [k for k, _ in blocks] == ['en', 'ja', 'zh', 'ko']
+    keys = [re.findall(r"(?:^|',)(\w+):'", b) for _, b in blocks]
+    assert len(keys[0]) == 24 and all(k == keys[0] for k in keys)
+    for lang in ('', '.ja', '.zh-CN', '.ko'):
+        text = (ROOT / f'README{lang}.md').read_text(encoding='utf-8')
+        order = [text.index(n) for n in ('English', '日本語', '简体中文', '한국어')]
+        assert order == sorted(order)

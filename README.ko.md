@@ -38,18 +38,18 @@ AI 도구로 이펙트를 만들 수 없거나 이펙트 아티스트를 고용�
 <img src="docs/assets/overview.webp" alt="모든 이펙트 재생 미리보기" width="820">
 </div>
 
-**미리보기와 다운로드가 있는 갤러리:** https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/
+**미리보기와 다운로드가 있는 갤러리:** https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/web/?lang=ko
 · **다운로드:** [최신 릴리스](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/releases/latest)
 
 ## 전쟁 깃발: 내 로고를 넣을 수 있습니다
 
 <div align="center">
-<a href="https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/"><img src="docs/assets/banners.webp" alt="홍련, 푸른 불꽃, 번개, 물, 벚꽃, 먹으로 타오르는 여섯 가지 깃발" width="820"></a>
+<a href="https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/?lang=ko"><img src="docs/assets/banners.webp" alt="홍련, 푸른 불꽃, 번개, 물, 벚꽃, 먹으로 타오르는 여섯 가지 깃발" width="820"></a>
 </div>
 
 깃발 끝이 여섯 가지 속성으로 변하는 전쟁 깃발입니다. 천은 비어 있어서 내 로고를 넣거나 그대로 쓸 수 있습니다. 로고는 천의 주름을 따라 휘고 불에 함께 타며, 천 색도 바꿀 수 있습니다.
 
-**[브라우저에서 사용해 보기](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/)**: PNG를 넣으면 스프라이트 시트, PNG 프레임, 투명 WebM으로 내보낼 수 있습니다. 이미지는 업로드되지 않습니다. Godot 4 셰이더와 시트는 [`banners/`](banners/)에 있습니다. Unity 버전은 준비 중입니다.
+**[브라우저에서 사용해 보기](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/?lang=ko)**: PNG를 넣으면 스프라이트 시트, PNG 프레임, 투명 WebM으로 내보낼 수 있습니다. 이미지는 업로드되지 않습니다. Godot 4 셰이더와 시트는 [`banners/`](banners/README.ko.md)에 있습니다. Unity 버전은 준비 중입니다.
 
 ## 이펙트 목록
 

@@ -37,18 +37,18 @@
 <img src="docs/assets/overview.webp" alt="全部特效播放预览" width="820">
 </div>
 
-**可在线预览和下载的图库：** https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/
+**可在线预览和下载的图库：** https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/web/?lang=zh
 · **下载：** [最新版本](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/releases/latest)
 
 ## 战旗：放上你自己的 logo
 
 <div align="center">
-<a href="https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/"><img src="docs/assets/banners.webp" alt="红莲、蓝焰、雷、水、樱花、墨六种燃烧的战旗" width="820"></a>
+<a href="https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/?lang=zh"><img src="docs/assets/banners.webp" alt="红莲、蓝焰、雷、水、樱花、墨六种燃烧的战旗" width="820"></a>
 </div>
 
 旗尾会化成六种属性的战旗。旗面是空白的，可以放自己的 logo，也可以直接用空白旗。logo 会跟着布的褶皱弯曲，也会被火烧到，旗布颜色也能换。
 
-**[在浏览器里试用](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/?lang=zh)**：放入一张 PNG，就能导出序列帧图集、PNG 序列或透明 WebM，图片不会上传。Godot 4 着色器和素材在 [`banners/`](banners/)。Unity 版正在准备。
+**[在浏览器里试用](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/?lang=zh)**：放入一张 PNG，就能导出序列帧图集、PNG 序列或透明 WebM，图片不会上传。Godot 4 着色器和素材在 [`banners/`](banners/README.zh-CN.md)。Unity 版正在准备。
 
 ## 特效列表
 

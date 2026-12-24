@@ -55,6 +55,22 @@ def test_player_logic_in_node():
     assert json.loads(out.stdout.strip().splitlines()[-1]) == [True] * 10
 
 
+@pytest.mark.skipif(not shutil.which('node'), reason='node not installed')
+def test_gallery_text_has_the_four_languages_with_the_same_keys():
+    js = f"const m = await import({json.dumps((WEB / 'gallery-text.js').as_uri())}); console.log(JSON.stringify([m.LANGS.map((l) => l[0]), m.TXT, m.NAMES]))"
+    out = subprocess.run(['node', '--input-type=module', '-e', js], capture_output=True, text=True, encoding='utf-8', timeout=60)
+    assert out.returncode == 0, out.stderr
+    langs, txt, names = json.loads(out.stdout)
+    assert langs == list(txt) == list(names) == ['en', 'ja', 'zh', 'ko']
+    assert all(set(t) == set(txt['en']) and all(t.values()) for t in txt.values())
+    used = set(re.findall(r'data-t="(\w+)"', (WEB / 'index.html').read_text(encoding='utf-8')))
+    assert used and used <= set(txt['en'])
+    assets = json.loads((ROOT / 'catalog.json').read_text(encoding='utf-8'))['assets']
+    ids = {a['element'] for a in assets} | {a['form'] for a in assets}
+    for lang in ('ja', 'zh', 'ko'):
+        assert ids <= set(names[lang]), lang
+
+
 FX = WEB / 'sakuga-fx.js'
 
 
