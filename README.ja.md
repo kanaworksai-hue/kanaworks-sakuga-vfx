@@ -41,6 +41,16 @@ AI ツールでエフェクトを作れない人、エフェクトアーティ�
 **プレビューとダウンロードができるギャラリー：** https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/
 · **ダウンロード：** [最新リリース](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/releases/latest)
 
+## 軍旗：自分のロゴを入れられます
+
+<div align="center">
+<a href="https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/"><img src="docs/assets/banners.webp" alt="紅蓮・蒼炎・雷・水・桜・墨に変わって燃える6種類の軍旗" width="820"></a>
+</div>
+
+旗の先が6つの属性に変わっていく軍旗です。布は無地なので、自分のロゴを入れても、そのままでも使えます。ロゴは布のしわに沿って曲がり、炎と一緒に焼けます。布の色も変えられます。
+
+**[ブラウザで試す](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/?lang=ja)**：PNGを入れるだけで、スプライトシート、連番PNG、透過WebMを書き出せます。画像はアップロードされません。Godot 4用のシェーダーと素材は [`banners/`](banners/) にあります。Unity版は準備中です。
+
 ## エフェクト一覧
 
 <!-- assets:start -->
@@ -177,6 +187,7 @@ SakugaFX.Cast("ice_projectile_02", hand.position, slime, p => slime.Damage(10));
 | `kanaworks-sakuga-vfx-<version>-godot.zip` | Godot 4.3+：プロジェクトフォルダに展開 |
 | `kanaworks-sakuga-vfx-<version>-web.zip` | Web プレイヤー、サンプル、ギャラリーと全シート |
 | `kanaworks-sakuga-vfx-<version>-flipbooks.zip` | 全シートの全バリエーション（どのエンジンでも） |
+| `kanaworks-sakuga-vfx-<version>-banners.zip` | 軍旗：無地の旗6種、ロゴを入れるページ、Webプレイヤー、Godot 4用シェーダー。Godotでは中身を `res://banners/` に置きます |
 | `assets/<id>.zip`（ギャラリー） | エフェクト 1 つ分、全バリエーション |
 
 このリポジトリから `assets/<element>/<id>/<id>.png` と `.flipbook.json` を直接取ってきても使えます。

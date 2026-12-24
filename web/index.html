@@ -68,6 +68,7 @@
     PixiJS, Phaser, Three.js or any engine. Click an effect to preview it and download it.</p>
   <div class="credit"><span>Credit wherever you use or repost them:</span><code id="credit">VFX: KanaWorks_AI (@KanaWorks_AI)</code>
     <button id="copy" type="button">Copy</button></div>
+  <p class="lead"><a class="btn" href="../banners/">War Banners: put your own logo on the flag</a></p>
 </header>
 <main>
   <nav class="filters" id="filters" aria-label="Filter by element"></nav>
@@ -196,7 +197,7 @@ $('#copy').onclick = async () => {
   catch { getSelection().selectAllChildren($('#credit')); }
 };
 if (manifest) {
-  const names = { unity: 'Unity (URP)', godot: 'Godot 4', web: 'Web (Canvas / Pixi / Phaser / Three)', flipbooks: 'All sheets (any engine)' };
+  const names = { unity: 'Unity (URP)', godot: 'Godot 4', web: 'Web (Canvas / Pixi / Phaser / Three)', flipbooks: 'All sheets (any engine)', banners: 'War Banners' };
   $('#packages').innerHTML = '<span style="color:var(--dim)">Packages:</span>' + Object.entries(manifest.packages).map(([k, p]) =>
     `<a class="btn" href="${manifest.release}${p.file}">${names[k] ?? k} (${(p.bytes / 1048576).toFixed(1)} MB)</a>`).join('');
 }

@@ -41,6 +41,16 @@ AI 도구로 이펙트를 만들 수 없거나 이펙트 아티스트를 고용�
 **미리보기와 다운로드가 있는 갤러리:** https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/
 · **다운로드:** [최신 릴리스](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/releases/latest)
 
+## 전쟁 깃발: 내 로고를 넣을 수 있습니다
+
+<div align="center">
+<a href="https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/"><img src="docs/assets/banners.webp" alt="홍련, 푸른 불꽃, 번개, 물, 벚꽃, 먹으로 타오르는 여섯 가지 깃발" width="820"></a>
+</div>
+
+깃발 끝이 여섯 가지 속성으로 변하는 전쟁 깃발입니다. 천은 비어 있어서 내 로고를 넣거나 그대로 쓸 수 있습니다. 로고는 천의 주름을 따라 휘고 불에 함께 타며, 천 색도 바꿀 수 있습니다.
+
+**[브라우저에서 사용해 보기](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/)**: PNG를 넣으면 스프라이트 시트, PNG 프레임, 투명 WebM으로 내보낼 수 있습니다. 이미지는 업로드되지 않습니다. Godot 4 셰이더와 시트는 [`banners/`](banners/)에 있습니다. Unity 버전은 준비 중입니다.
+
 ## 이펙트 목록
 
 <!-- assets:start -->
@@ -176,6 +186,7 @@ SakugaFX.Cast("ice_projectile_02", hand.position, slime, p => slime.Damage(10));
 | `kanaworks-sakuga-vfx-<version>-godot.zip` | Godot 4.3+: 프로젝트 폴더에 압축 해제 |
 | `kanaworks-sakuga-vfx-<version>-web.zip` | 웹 플레이어, 예제, 갤러리와 모든 시트 |
 | `kanaworks-sakuga-vfx-<version>-flipbooks.zip` | 모든 시트의 모든 변형(어떤 엔진이든) |
+| `kanaworks-sakuga-vfx-<version>-banners.zip` | 전쟁 깃발: 빈 깃발 6종, 로고 페이지, 웹 플레이어, Godot 4 셰이더. Godot에서는 내용을 `res://banners/`에 넣습니다 |
 | `assets/<id>.zip`(갤러리) | 이펙트 하나, 모든 변형 |
 
 이 저장소에서 `assets/<element>/<id>/<id>.png`와 `.flipbook.json`을 바로 가져가도 됩니다.

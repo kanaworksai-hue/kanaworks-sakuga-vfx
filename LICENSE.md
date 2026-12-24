@@ -4,8 +4,8 @@ This repository contains two kinds of material under two different licenses.
 
 | What | License |
 |---|---|
-| **The effects** ("Assets"): the flipbook images in `assets/` and every image, preview and data file made from them (`.png`, `.webp`, `.flipbook.json`, `.atlas.json`, Godot `.tres`, the 1024 and additive variants, `docs/assets/overview.webp`), in this repository and in its releases and website | **KanaWorks_AI VFX Asset License 1.0** (below). Free, with conditions. **Not** open source. |
-| **The code**: `tools/`, `unity/`, `godot/` (scripts, shaders, scenes), `web/` (player, gallery, examples), `tests/`, `.github/` | **MIT License** (at the end of this file) |
+| **The effects** ("Assets"): the flipbook images in `assets/` and `banners/` and every image, preview and data file made from them (`.png`, `.webp`, `.flipbook.json`, `.atlas.json`, Godot `.tres`, the 1024 and additive variants, `docs/assets/overview.webp`), in this repository and in its releases and website | **KanaWorks_AI VFX Asset License 1.0** (below). Free, with conditions. **Not** open source. |
+| **The code**: `tools/`, `unity/`, `godot/` (scripts, shaders, scenes), `web/` (player, gallery, examples), `banners/` (scripts, shaders, web page), `tests/`, `.github/` | **MIT License** (at the end of this file) |
 | The KanaWorks_AI name, logo and mark (`docs/brand/`) | Not licensed. See [docs/brand/README.md](docs/brand/README.md). |
 
 The Japanese text of the asset license is the governing version. The other languages are translations for convenience.

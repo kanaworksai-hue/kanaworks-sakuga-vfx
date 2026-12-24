@@ -1,0 +1,42 @@
+{
+  "id": "banner_ink_01",
+  "element": "ink",
+  "grid": [
+    8,
+    8
+  ],
+  "cell": [
+    512,
+    384
+  ],
+  "frames": 60,
+  "fps": 30,
+  "loop": true,
+  "source": "banner_ink_01.png",
+  "alpha": "straight",
+  "pivot": [
+    0.1025,
+    0.988
+  ],
+  "metres_per_cell": 6.199,
+  "version": "1.0.0",
+  "slot": {
+    "coord": "banner_ink_01_uv.png",
+    "shade": "banner_ink_01_shade.png",
+    "cloth_m": [
+      4.3,
+      1.42
+    ],
+    "u_span": 0.6,
+    "shade_unit": 0.8,
+    "cloth_luma": 0.868,
+    "default": {
+      "x": 0.9,
+      "y": 0.05,
+      "size": 1.0
+    }
+  },
+  "credit": "VFX: KanaWorks_AI (@KanaWorks_AI)",
+  "license": "KanaWorks_AI VFX Asset License (see LICENSE.md)",
+  "homepage": "https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx"
+}

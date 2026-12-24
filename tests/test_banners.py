@@ -1,0 +1,60 @@
+"""War banners: the three sheets agree with the sidecar and with each other."""
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pytest
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1] / 'banners'
+IDS = [f'banner_{n}_01' for n in ('fire', 'blueflame', 'thunder', 'water', 'sakura', 'ink')]
+
+
+@pytest.fixture(scope='module', params=IDS)
+def pack(request):
+    d = ROOT / request.param
+    meta = json.loads((d / f'{request.param}.banner.json').read_text(encoding='utf-8'))
+    sheets = [np.asarray(Image.open(d / f), np.float32) / 255 for f in (meta['source'], meta['slot']['coord'], meta['slot']['shade'])]
+    return meta, sheets
+
+
+def cells(sheet, meta):
+    (cols, _), (w, h) = meta['grid'], meta['cell']
+    return np.stack([sheet[i // cols * h:(i // cols + 1) * h, i % cols * w:(i % cols + 1) * w] for i in range(meta['frames'])])
+
+
+def test_shapes(pack):
+    meta, (base, coord, shade) = pack
+    size = (meta['grid'][1] * meta['cell'][1], meta['grid'][0] * meta['cell'][0])
+    assert base.shape == (*size, 4) and coord.shape == (*size, 3) and shade.shape == size
+    assert max(size) <= 4096 and 0.02 < meta['slot']['cloth_luma'] < 1
+
+
+def test_borders_are_clear_and_frames_move(pack):
+    meta, (base, _, _) = pack
+    a = cells(base, meta)[..., 3]
+    assert max(a[:, [0, -1]].max(), a[:, :, [0, -1]].max()) == 0
+    step = np.abs(a - np.roll(a, -1, 0)).mean((1, 2))
+    assert step.min() > 1e-4, 'a frame repeats'
+    assert step[-1] < 1.6 * np.median(step), 'the loop jumps at the seam'
+    assert step.max() < 2.5 * np.median(step), 'a frame jumps'
+
+
+def test_logo_slot_lies_on_the_cloth(pack):
+    meta, (base, coord, shade) = pack
+    a, c, s = cells(base, meta)[..., 3], cells(coord, meta), cells(shade, meta)
+    bare = c[..., 2] > 0.9
+    assert (bare.mean((1, 2)) > 0.05).all(), 'no room for a logo'
+    assert (a[bare] < 0.85).mean() < 1e-4 and a[bare].min() > 0.75   # a few antialiased pixels at petal edges are fine
+    assert 0.6 < np.median(s[bare]) < 0.95
+    x = c[..., 0] * meta['slot']['u_span'] * meta['slot']['cloth_m'][0] - meta['slot']['default']['x']
+    y = (c[..., 1] - 0.5) * meta['slot']['cloth_m'][1] - meta['slot']['default']['y']
+    inside = (np.abs(x) < 0.3) & (np.abs(y) < 0.3)
+    assert (c[..., 2][inside & (a > 0.5)] > 0.5).mean() > 0.9, 'the default logo sits in the fire'
+
+
+def test_page_lists_every_banner():
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    names = re.findall(r"\['(\w+)', '#", html)
+    assert [f'banner_{n}_01' for n in names] == IDS

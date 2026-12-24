@@ -44,6 +44,18 @@ de vídeo. Descarga, da el crédito y úsalos.
 **Galería con vista previa en vivo y descargas:** https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/
 · **Descargas:** [última versión](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/releases/latest)
 
+## Estandartes de guerra: pon tu propio logo
+
+<div align="center">
+<a href="https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/"><img src="docs/assets/banners.webp" alt="Seis estandartes que arden en fuego carmesí, llama azul, trueno, agua, sakura y tinta" width="820"></a>
+</div>
+
+Un estandarte que se deshace en seis elementos. La tela está en blanco: añade tu logo o déjala vacía. El logo se dobla con los
+pliegues y arde con el fuego, y la tela puede ser de cualquier color.
+
+**[Pruébalo en el navegador](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/)**: suelta un PNG y exporta una hoja de sprites, fotogramas PNG o un WebM transparente. Tu archivo no
+se sube. El shader para Godot 4 y las hojas están en [`banners/`](banners/). La versión para Unity está prevista.
+
 ## Efectos
 
 <!-- assets:start -->
@@ -181,6 +193,7 @@ Cada [versión](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/releases
 | `kanaworks-sakuga-vfx-<version>-godot.zip` | Godot 4.3+: descomprímelo en la carpeta del proyecto |
 | `kanaworks-sakuga-vfx-<version>-web.zip` | reproductor web, ejemplos y galería, con todas las hojas |
 | `kanaworks-sakuga-vfx-<version>-flipbooks.zip` | todas las hojas en todas sus variantes, para cualquier motor |
+| `kanaworks-sakuga-vfx-<version>-banners.zip` | Estandartes de guerra: los seis estandartes en blanco, la página del logo, el reproductor web y el shader para Godot 4. En Godot, pon el contenido en `res://banners/` |
 | `assets/<id>.zip` (en la galería) | un efecto, todas las variantes |
 
 También puedes tomar un solo `assets/<element>/<id>/<id>.png` y su `.flipbook.json` directamente de este repositorio.

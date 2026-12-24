@@ -284,6 +284,8 @@ def stage_web(root, assets, flip_root, dest, catalog):
     for a in assets:
         _copytree(flip_root / a['element'] / a['id'], dest / 'assets' / a['element'] / a['id'])
     copy_shared(root, dest / SHARED)
+    if (Path(root) / 'banners').is_dir():                          # war banners with a logo slot, a family of their own
+        _copytree(Path(root) / 'banners', dest / 'banners')
     _copytree(Path(root) / 'docs' / 'brand', dest / 'docs' / 'brand')
     write_text(dest / 'catalog.json', dump_json(catalog))
     shutil.copyfile(Path(root) / 'LICENSE.md', dest / 'LICENSE.md')
@@ -365,6 +367,12 @@ def build(root=ROOT, out=None, previews=True, readmes=True, site=True):
     zips['godot'] = zip_dir(stage_godot(root, assets, defaults, out / 'stage' / 'godot'), downloads / f'{tag}-godot.zip')
     web = stage_web(root, assets, flip, out / 'stage' / 'web', catalog)
     zips['web'] = zip_dir(web, downloads / f'{tag}-web.zip', f'{tag}-web/')
+    if (root / 'banners').is_dir():
+        d = out / 'stage' / 'pack-banners'
+        _copytree(root / 'banners', d)
+        shutil.copyfile(root / 'LICENSE.md', d / 'LICENSE.md')
+        write_text(d / 'CREDIT.txt', CREDIT_TXT)
+        zips['banners'] = zip_dir(d, downloads / f'{tag}-banners.zip', f'{tag}-banners/')
     per_asset = {}
     for a in assets:
         d = out / 'stage' / 'asset' / a['id']
