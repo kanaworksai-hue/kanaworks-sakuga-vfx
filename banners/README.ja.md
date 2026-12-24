@@ -20,6 +20,23 @@
 | `<id>_shade.png` | 布の陰影としわ。データなので、sRGBをオフにします。 |
 | `<id>.banner.json` | グリッド、フレーム数、fps、基準点（竿の根元）、ロゴ位置の計算に使う定数。 |
 
+## Unity 6（URP）
+
+1. このフォルダを `Assets/` の中の好きな場所にコピーします。シートの設定は自動で行われ、各フォルダに `banner_<name>_01.prefab` ができます。
+2. プレハブをシーンに置き、**Logo** 欄に自分のPNGを入れます。空のままなら無地の旗になります。
+3. 位置、大きさ、回転、布の色、高さ、**Face Camera**（カメラの方を向く）も同じInspectorで変えられます。
+
+```csharp
+using KanaWorks.SakugaVFX;
+
+public WarBanner flag;                      // シーンに置いた旗をここにドラッグ
+flag.SetLogo(otherLogo);                    // null = 無地
+flag.dye = new Color(0.11f, 0.23f, 0.16f);  // 布の色を変える
+flag.Apply();
+```
+
+Universal Render Pipelineが必要です。プレハブができていないときは **Tools > KanaWorks War Banners > Rebuild prefabs** を実行してください（プレハブに加えた変更は元に戻ります）。
+
 ## Godot 4
 
 このフォルダを `res://banners/` にコピーします。

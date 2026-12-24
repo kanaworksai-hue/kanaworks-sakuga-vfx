@@ -20,6 +20,23 @@
 | `<id>_shade.png` | 旗布的明暗和褶皱。也是数据，请关闭 sRGB。 |
 | `<id>.banner.json` | 网格、帧数、fps、轴心点（旗杆底部），以及计算 logo 位置要用的常量。 |
 
+## Unity 6（URP）
+
+1. 把这个文件夹复制到 `Assets/` 下的任意位置。Unity 会自动设置好贴图，并在每个文件夹里生成 `banner_<name>_01.prefab`。
+2. 把预制体拖进场景，在 **Logo** 栏放入你的 PNG。留空就是空白旗。
+3. 位置、大小、旋转、旗布颜色、高度和 **Face Camera**（朝向相机）都在同一个 Inspector 里调整。
+
+```csharp
+using KanaWorks.SakugaVFX;
+
+public WarBanner flag;                      // 把场景里的旗拖到这里
+flag.SetLogo(otherLogo);                    // null = 空白旗
+flag.dye = new Color(0.11f, 0.23f, 0.16f);  // 更换旗布颜色
+flag.Apply();
+```
+
+需要使用 Universal Render Pipeline。如果没有生成预制体，请运行 **Tools > KanaWorks War Banners > Rebuild prefabs**（你对预制体做的修改也会被还原）。
+
 ## Godot 4
 
 把这个文件夹复制到 `res://banners/`。

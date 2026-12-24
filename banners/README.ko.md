@@ -20,6 +20,23 @@
 | `<id>_shade.png` | 천의 명암과 주름. 데이터이므로 sRGB를 끄세요. |
 | `<id>.banner.json` | 그리드, 프레임 수, fps, 기준점(깃대 아래쪽 끝), 로고 위치 계산에 쓰는 상수. |
 
+## Unity 6(URP)
+
+1. 이 폴더를 `Assets/` 아래 원하는 위치에 복사합니다. 시트 설정은 자동으로 적용되고, 각 폴더에 `banner_<name>_01.prefab`이 만들어집니다.
+2. 프리팹을 씬에 놓고 **Logo** 칸에 PNG를 넣습니다. 비워 두면 빈 깃발이 됩니다.
+3. 위치, 크기, 회전, 천 색, 높이, **Face Camera**(카메라를 향하기)도 같은 Inspector에서 조절합니다.
+
+```csharp
+using KanaWorks.SakugaVFX;
+
+public WarBanner flag;                      // 씬에 놓은 깃발을 여기로 드래그
+flag.SetLogo(otherLogo);                    // null = 빈 깃발
+flag.dye = new Color(0.11f, 0.23f, 0.16f);  // 천 색 바꾸기
+flag.Apply();
+```
+
+Universal Render Pipeline이 필요합니다. 프리팹이 만들어지지 않았다면 **Tools > KanaWorks War Banners > Rebuild prefabs**를 실행하세요(프리팹에 적용한 변경은 초기화됩니다).
+
 ## Godot 4
 
 이 폴더를 `res://banners/`에 복사합니다.

@@ -15,7 +15,7 @@ Pick an effect: `python tools/sakuga.py suggest "<what happens in the game>"` ra
 
 - [Unity package](unity/com.kanaworks.sakuga-vfx/README.md): SakugaFX.Play / Cast / Attach / Beam, SakugaEffect (Simulate(t) for offline rendering), SakugaProjectile, SakugaCameraShake, SakugaHitStop, demo scenes
 - [Godot addon](godot/addons/kanaworks_sakuga_vfx/README.md): SakugaEffect3D.spawn(id, parent, position), one scene per category, SakugaFlipbook2D / 3D
-- [War Banners](banners/README.md): six burning war flags with a blank cloth and a logo slot; browser tool, web player (Banner.load / setLogo), Godot 4 (WarBanner.make_2d / make_3d)
+- [War Banners](banners/README.md): six burning war flags with a blank cloth and a logo slot; browser tool, web player (Banner.load / setLogo), Unity 6 URP (WarBanner component, one prefab per flag, SetLogo), Godot 4 (WarBanner.make_2d / make_3d)
 - [Web player](web/sakuga-fx.js): SakugaFx (layered), Shaker, loadShared; [plain flipbook player](web/sakuga-player.js)
 
 ## Tools

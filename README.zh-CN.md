@@ -48,7 +48,7 @@
 
 旗尾会化成六种属性的战旗。旗面是空白的，可以放自己的 logo，也可以直接用空白旗。logo 会跟着布的褶皱弯曲，也会被火烧到，旗布颜色也能换。
 
-**[在浏览器里试用](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/?lang=zh)**：放入一张 PNG，就能导出序列帧图集、PNG 序列或透明 WebM，图片不会上传。Godot 4 着色器和素材在 [`banners/`](banners/README.zh-CN.md)。Unity 版正在准备。
+**[在浏览器里试用](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/?lang=zh)**：放入一张 PNG，就能导出序列帧图集、PNG 序列或透明 WebM，图片不会上传。Unity 6（URP）版和 Godot 4 版在 [`banners/`](banners/README.zh-CN.md)。
 
 ## 特效列表
 
@@ -184,7 +184,7 @@ SakugaFX.Cast("ice_projectile_02", hand.position, slime, p => slime.Damage(10));
 | `kanaworks-sakuga-vfx-<version>-godot.zip` | Godot 4.3+：解压到项目文件夹 |
 | `kanaworks-sakuga-vfx-<version>-web.zip` | 网页播放器、示例和图库，含全部精灵图 |
 | `kanaworks-sakuga-vfx-<version>-flipbooks.zip` | 全部精灵图的全部版本，适用于任何引擎 |
-| `kanaworks-sakuga-vfx-<version>-banners.zip` | 战旗：六面空白旗、放 logo 的网页、网页播放器和 Godot 4 着色器。在 Godot 里，把内容放到 `res://banners/` |
+| `kanaworks-sakuga-vfx-<version>-banners.zip` | 战旗：六面空白旗、放 logo 的网页、网页播放器、Unity 6（URP）版和 Godot 4 版。在 Unity 里，把文件夹放到 `Assets/` 下；在 Godot 里，把内容放到 `res://banners/` |
 | `assets/<id>.zip`（图库） | 单个特效，全部版本 |
 
 也可以直接从本仓库取 `assets/<element>/<id>/<id>.png` 和对应的 `.flipbook.json`。

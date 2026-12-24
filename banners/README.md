@@ -22,6 +22,24 @@ change the cloth colour, then export a sprite sheet, 60 PNG frames, or a transpa
 | `<id>_shade.png` | Light and folds on the cloth. Data, sRGB off. |
 | `<id>.banner.json` | Grid, frames, fps, pivot (foot of the pole) and the constants for the logo slot. |
 
+## Unity 6 (URP)
+
+1. Copy this folder anywhere under `Assets/`. Unity sets up the sheets and makes `banner_<name>_01.prefab` in each folder.
+2. Drag a prefab into the scene and put your PNG in the **Logo** field. Leave it empty for a blank flag.
+3. Position, size, rotation, cloth colour, height and **Face Camera** are in the same Inspector.
+
+```csharp
+using KanaWorks.SakugaVFX;
+
+public WarBanner flag;                      // drag a banner from the scene here
+flag.SetLogo(otherLogo);                    // null = blank cloth
+flag.dye = new Color(0.11f, 0.23f, 0.16f);  // repaint the cloth
+flag.Apply();
+```
+
+It needs the Universal Render Pipeline. If a prefab is missing, use **Tools > KanaWorks War Banners > Rebuild prefabs**
+(this also resets changes you made to the prefabs).
+
 ## Godot 4
 
 Copy this folder to `res://banners/`.

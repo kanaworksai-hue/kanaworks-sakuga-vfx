@@ -51,7 +51,7 @@ A war flag that burns away in six elements. The cloth is blank: add your own log
 the folds and burns with the fire, and the cloth can be any colour.
 
 **[Try it in the browser](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/)**: drop in a PNG, then export a sprite sheet, PNG frames or a transparent WebM. Your image is not
-uploaded. A Godot 4 shader and the sheets are in [`banners/`](banners/). A Unity version is planned.
+uploaded. The Unity 6 (URP) and Godot 4 versions are in [`banners/`](banners/).
 
 ## Effects
 
@@ -190,7 +190,7 @@ Each [release](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/releases/
 | `kanaworks-sakuga-vfx-<version>-godot.zip` | Godot 4.3+: unzip into your project folder |
 | `kanaworks-sakuga-vfx-<version>-web.zip` | the web player, examples and gallery, with every sheet |
 | `kanaworks-sakuga-vfx-<version>-flipbooks.zip` | every sheet in every variant, for any engine |
-| `kanaworks-sakuga-vfx-<version>-banners.zip` | War Banners: the six blank flags, the logo page, the web player and the Godot 4 shader. In Godot, put the contents in `res://banners/` |
+| `kanaworks-sakuga-vfx-<version>-banners.zip` | War Banners: the six blank flags, the logo page, the web player, Unity 6 (URP) and Godot 4. In Unity, put the folder anywhere under `Assets/`; in Godot, put the contents in `res://banners/` |
 | `assets/<id>.zip` (on the gallery) | one effect, all variants |
 
 You can also take a single `assets/<element>/<id>/<id>.png` and its `.flipbook.json` straight from this repository.

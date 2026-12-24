@@ -71,3 +71,17 @@ def test_page_and_readme_have_the_four_languages_in_order():
         text = (ROOT / f'README{lang}.md').read_text(encoding='utf-8')
         order = [text.index(n) for n in ('English', '日本語', '简体中文', '한국어')]
         assert order == sorted(order)
+
+
+def test_unity_matches_the_sidecars_and_is_in_every_readme():
+    shader = (ROOT / 'unity' / 'WarBanner.shader').read_text(encoding='utf-8')
+    slot = json.loads((ROOT / IDS[0] / f'{IDS[0]}.banner.json').read_text(encoding='utf-8'))['slot']
+    assert f"CLOTH = float2({slot['cloth_m'][0]}, {slot['cloth_m'][1]})" in shader
+    assert f"U_SPAN = {slot['u_span']}, SHADE_UNIT = {slot['shade_unit']}" in shader
+    script = (ROOT / 'unity' / 'WarBanner.cs').read_text(encoding='utf-8')
+    used = set(re.findall(r'mat\.Set\w+\("(_\w+)"', script))
+    assert used and all(re.search(rf'^\s*(\[\w+\] )?{p} \("', shader, re.M) for p in used), 'a property the shader does not have'
+    assert (ROOT / 'unity' / 'Editor' / 'WarBannerImporter.cs').is_file()
+    for lang in ('', '.ja', '.zh-CN', '.ko'):
+        text = (ROOT / f'README{lang}.md').read_text(encoding='utf-8')
+        assert '## Unity 6' in text and 'flag.SetLogo(' in text

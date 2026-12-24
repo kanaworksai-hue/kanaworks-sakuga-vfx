@@ -54,7 +54,7 @@ Un estandarte que se deshace en seis elementos. La tela está en blanco: añade 
 pliegues y arde con el fuego, y la tela puede ser de cualquier color.
 
 **[Pruébalo en el navegador](https://kanaworksai-hue.github.io/kanaworks-sakuga-vfx/banners/)**: suelta un PNG y exporta una hoja de sprites, fotogramas PNG o un WebM transparente. Tu archivo no
-se sube. El shader para Godot 4 y las hojas están en [`banners/`](banners/). La versión para Unity está prevista.
+se sube. Las versiones para Unity 6 (URP) y Godot 4 están en [`banners/`](banners/).
 
 ## Efectos
 
@@ -193,7 +193,7 @@ Cada [versión](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx/releases
 | `kanaworks-sakuga-vfx-<version>-godot.zip` | Godot 4.3+: descomprímelo en la carpeta del proyecto |
 | `kanaworks-sakuga-vfx-<version>-web.zip` | reproductor web, ejemplos y galería, con todas las hojas |
 | `kanaworks-sakuga-vfx-<version>-flipbooks.zip` | todas las hojas en todas sus variantes, para cualquier motor |
-| `kanaworks-sakuga-vfx-<version>-banners.zip` | Estandartes de guerra: los seis estandartes en blanco, la página del logo, el reproductor web y el shader para Godot 4. En Godot, pon el contenido en `res://banners/` |
+| `kanaworks-sakuga-vfx-<version>-banners.zip` | Estandartes de guerra: los seis estandartes en blanco, la página del logo, el reproductor web, Unity 6 (URP) y Godot 4. En Unity, pon la carpeta en cualquier lugar dentro de `Assets/`; en Godot, pon el contenido en `res://banners/` |
 | `assets/<id>.zip` (en la galería) | un efecto, todas las variantes |
 
 También puedes tomar un solo `assets/<element>/<id>/<id>.png` y su `.flipbook.json` directamente de este repositorio.
